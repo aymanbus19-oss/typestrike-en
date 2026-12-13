@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeStrike EN — منصة الطباعة الإنجليزية التفاعلية</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #070b14;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .navbar {
+      background: rgba(17, 24, 39, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #1e293b;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      color: #38bdf8;
+    }
+    .brand span.badge {
+      font-size: 11px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-weight: 600;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+    .nav-links a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #38bdf8; }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 18px 20px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #111827;
+      border: 1px solid #1f2937;
+      padding: 12px 18px;
+      border-radius: 14px;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .stat-pill {
+      background: #090d16;
+      border: 1px solid #1e293b;
+      padding: 6px 12px;
+      border-radius: 9px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    button, select {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 9px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      font-family: inherit;
+      transition: background 0.15s, transform 0.1s;
+    }
+    button:hover { background: #1d4ed8; }
+    button:active { transform: scale(0.98); }
+    button.secondary, select.secondary {
+      background: #1f2937;
+      border: 1px solid #374151;
+    }
+    button.secondary:hover { background: #374151; }
+    button.active { background: #059669; }
+    button.highlight-btn {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+    button.highlight-btn:hover { background: #d97706; }
+    button.danger-outline {
+      background: transparent;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+    button.danger-outline:hover {
+      background: rgba(239, 68, 68, 0.14);
+    }
+    button.mini-btn {
+      padding: 4px 8px;
+      font-size: 11px;
+      border-radius: 7px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 375px;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .canvas-wrap {
+      width: 100%;
+      background: #0d1322;
+      border: 1px solid #1f2937;
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+    canvas {
+      width: 100%;
+      height: 650px;
+      max-height: 76vh;
+      background: radial-gradient(circle at top, #15223d, #070b13 78%);
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      display: block;
+      cursor: ns-resize;
+    }
+
+    .panel {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .panel h3 { margin: 0; font-size: 15px; color: #f1f5f9; }
+    .hint { font-size: 12px; color: #9ca3af; line-height: 1.65; }
+
+    .slider-box {
+      background: #090d16;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #fca5a5;
+      font-weight: 700;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #ef4444;
+      cursor: pointer;
+    }
+
+    .meaning-box {
+      background: #090d16;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 12px;
+      min-height: 60px;
+      font-size: 14px;
+      color: #93c5fd;
+      line-height: 1.55;
+    }
+
+    .progress-card {
+      background: #090d16;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .progress-top h3 {
+      margin: 0;
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+    .best-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .best-box {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+    .best-box span {
+      display: block;
+      color: #94a3b8;
+      margin-bottom: 2px;
+    }
+    .best-box strong {
+      color: #34d399;
+      font-size: 14px;
+    }
+    .trend-banner {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .attempts-list, .word-history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 165px;
+      overflow-y: auto;
+    }
+    .attempt-row, .word-history-row {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .attempt-main, .word-history-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+    .attempt-title, .word-history-en {
+      font-weight: 700;
+      color: #f8fafc;
+      word-break: break-word;
+    }
+    .attempt-meta, .word-history-ar {
+      color: #94a3b8;
+      font-size: 11px;
+      word-break: break-word;
+    }
+    .word-history-actions {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .delta-badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .delta-up {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .delta-same {
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .delta-down {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    textarea {
+      width: 100%;
+      height: 145px;
+      background: #090d16;
+      color: #f8fafc;
+      border: 1px solid #374151;
+      border-radius: 10px;
+      padding: 11px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      line-height: 1.65;
+      resize: vertical;
+    }
+    .panel-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .panel-actions button { flex: 1; }
+
+    /* Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(3, 7, 18, 0.88);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .modal-content {
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 20px;
+      max-width: 960px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-header {
+      padding: 16px 24px;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-header h2 {
+      margin: 0;
+      font-size: 18px;
+      color: #38bdf8;
+    }
+    .close-modal-btn {
+      background: #1f2937;
+      border: 1px solid #374151;
+      color: #f8fafc;
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+    .close-modal-btn:hover {
+      background: #ef4444;
+      color: #fff;
+    }
+    .modal-body {
+      padding: 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .guide-diagram {
+      background: #090d16;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 16px;
+      overflow-x: auto;
+    }
+    .kb-svg {
+      width: 100%;
+      min-width: 620px;
+      height: auto;
+      display: block;
+    }
+    .guide-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .guide-tip-card {
+      background: #090d16;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .guide-tip-card h4 {
+      margin: 0 0 5px;
+      color: #34d399;
+      font-size: 14px;
+    }
+    .guide-tip-card p {
+      margin: 0;
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .site-sections {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
+      margin-top: 6px;
+    }
+    @media (max-width: 900px) {
+      .site-sections { grid-template-columns: 1fr; }
+    }
+    .info-card, .ad-slot {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .info-card h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: #e2e8f0;
+    }
+    .info-card p {
+      margin: 0;
+      color: #94a3b8;
+      font-size: 14px;
+      line-height: 1.75;
+    }
+    .ad-slot {
+      border-style: dashed;
+      border-color: #334155;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 125px;
+      color: #64748b;
+      font-size: 13px;
+      gap: 6px;
+    }
+    .ad-slot strong { color: #94a3b8; font-size: 14px; }
+
+    footer {
+      border-top: 1px solid #1e293b;
+      padding: 16px 24px;
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+      background: #0b101b;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <span>TypeStrike EN</span>
+      <span class="badge">تعلّم الإنجليزية بالسرعة</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#game-area">ساحة اللعب</a>
+      <a href="#about-platform">عن المنصة</a>
+      <a href="#monetization-area">مساحة الإعلانات</a>
+    </nav>
+  </header>
+
+  <main class="container" id="game-area">
+    <div class="top-bar">
+      <div class="stats">
+        <div class="stat-pill">النقاط: <span id="score">0</span></div>
+        <div class="stat-pill">المستوى: <span id="level">1</span></div>
+        <div class="stat-pill">السرعة: <span id="wpm">0</span> WPM</div>
+        <div class="stat-pill">الحالة: <span id="statusText">جاهز</span></div>
+      </div>
+      <div class="controls">
+        <button id="startBtn">بدء / إعادة تشغيل</button>
+        <button id="openGuideBtn" class="highlight-btn">⌨️ دليل وضع اليدين والسرعة</button>
+        <select id="levelSelect" class="secondary" title="اختيار المستوى">
+          <option value="1">Level 1 (هادئ)</option>
+          <option value="2">Level 2 (متوسط)</option>
+          <option value="3">Level 3 (سريع)</option>
+          <option value="4">Level 4 (متقدم)</option>
+          <option value="5">Level 5 (تحدٍ عالٍ)</option>
+        </select>
+        <select id="enAccentSelect" class="secondary" title="لهجة النطق الإنجليزي">
+          <option value="en-US">نطق إنجليزي: أمريكي (en-US)</option>
+          <option value="en-GB">نطق إنجليزي: بريطاني (en-GB)</option>
+        </select>
+        <button id="ttsBtn" class="secondary active">النطق الإنجليزي: يعمل</button>
+        <button id="sfxBtn" class="secondary active">أصوات اللعبة: تعمل</button>
+        <button id="arBtn" class="secondary active">الترجمة العربية: ظاهرة</button>
+        <button id="speakCurrentBtn" class="secondary">نطق الهدف</button>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="900" height="650"></canvas>
+      </div>
+
+      <aside class="panel">
+        <div class="slider-box">
+          <div class="slider-header">
+            <span>مكان خط الجيم أوفر (Game Over Line)</span>
+            <span id="linePercentLabel">82%</span>
+          </div>
+          <input id="gameOverLineSlider" type="range" min="35" max="92" value="82" />
+          <div class="hint">اسحب الخط الأحمر داخل الشاشة أو حرّك الشريط لتحديد حد الخسارة.</div>
+        </div>
+
+        <h3>الترجمة العربية للهدف النشط</h3>
+        <div id="meaningDisplay" class="meaning-box">اضغط «بدء / إعادة تشغيل» ثم اكتب الكلمات أو الجمل الإنجليزية</div>
+
+        <div class="progress-card">
+          <div class="progress-top">
+            <h3>تقييم ومقارنة التطور</h3>
+            <button id="clearHistoryBtn" class="danger-outline" style="padding: 5px 9px; font-size: 11px;">مسح السجل</button>
+          </div>
+          <div class="best-grid">
+            <div class="best-box">
+              <span>أعلى نقاط</span>
+              <strong id="bestScoreVal">0</strong>
+            </div>
+            <div class="best-box">
+              <span>أعلى سرعة (WPM)</span>
+              <strong id="bestWpmVal">0 WPM</strong>
+            </div>
+          </div>
+          <div id="trendSummary" class="trend-banner">
+            ابدأ أول جولة لتسجيل تقييمك ومقارنة أداءك في المحاولات القادمة.
+          </div>
+          <div id="attemptsList" class="attempts-list"></div>
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-top">
+            <h3>هيستوري الكلمات المحفوظة (<span id="savedWordsCount">0</span>)</h3>
+            <div style="display:flex; gap:5px;">
+              <button id="loadAllHistoryBtn" class="secondary mini-btn">استرجاع الكل</button>
+              <button id="clearWordsHistoryBtn" class="danger-outline mini-btn">مسح الكلمات</button>
+            </div>
+          </div>
+          <div class="hint">أي كلمات تطبقها تُحفظ تلقائياً هنا لترجع لها متى ما حبيت.</div>
+          <div id="wordHistoryList" class="word-history-list"></div>
+        </div>
+
+        <h3>قائمة الكلمات أو الجمل الإنجليزية</h3>
+        <div class="hint">
+          اكتب النص الإنجليزي ثم أضف الترجمة العربية بعد الرمز <b>|</b> (أو اتركه بدون <b>|</b> لإخفاء الترجمة):
+        </div>
+        <textarea id="customList"></textarea>
+        <div class="panel-actions">
+          <button id="applyListBtn">تطبيق وحفظ القائمة</button>
+          <button id="resetSampleBtn" class="secondary">أمثلة جاهزة</button>
+        </div>
+      </aside>
+    </div>
+
+    <section class="site-sections" id="about-platform">
+      <div class="info-card">
+        <h2>تدريب عملي على الإنجليزية والطباعة السريعة</h2>
+        <p>
+          أضف مفرداتك أو جملك الإنجليزية الخاصة، استمع للنطق الصحيح باللهجة الأمريكية أو البريطانية،
+          وتحكم في إظهار الترجمة العربية وتحديد خط الخسارة (Game Over Line) بما يناسب مستواك وسرعتك.
+        </p>
+      </div>
+      <div class="ad-slot" id="monetization-area">
+        <strong>مساحة إعلانية جاهزة (AdSense / Banner)</strong>
+        <span>يمكن ربط شيفرة الإعلانات أو الباقات المدفوعة هنا عند نشر الموقع</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="guideModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>دليل وضعية اليدين والطباعة السريعة (Touch Typing Guide)</h2>
+        <button class="close-modal-btn" id="closeGuideBtn">إغلاق ×</button>
+      </div>
+      <div class="modal-body">
+        <div class="guide-diagram" dir="ltr">
+          <svg class="kb-svg" viewBox="0 0 820 265" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="812" height="257" rx="16" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+            <!-- Row 1: Q-P -->
+            <g font-family="system-ui, sans-serif" font-size="15" font-weight="700" text-anchor="middle">
+              <rect x="40" y="24" width="64" height="48" rx="8" fill="#7c2d12" stroke="#f97316"/><text x="72" y="53" fill="#fff">Q</text>
+              <rect x="112" y="24" width="64" height="48" rx="8" fill="#78350f" stroke="#f59e0b"/><text x="144" y="53" fill="#fff">W</text>
+              <rect x="184" y="24" width="64" height="48" rx="8" fill="#064e3b" stroke="#10b981"/><text x="216" y="53" fill="#fff">E</text>
+              <rect x="256" y="24" width="64" height="48" rx="8" fill="#0c4a6e" stroke="#38bdf8"/><text x="288" y="53" fill="#fff">R</text>
+              <rect x="328" y="24" width="64" height="48" rx="8" fill="#0c4a6e" stroke="#38bdf8"/><text x="360" y="53" fill="#fff">T</text>
+              <rect x="408" y="24" width="64" height="48" rx="8" fill="#312e81" stroke="#818cf8"/><text x="440" y="53" fill="#fff">Y</text>
+              <rect x="480" y="24" width="64" height="48" rx="8" fill="#312e81" stroke="#818cf8"/><text x="512" y="53" fill="#fff">U</text>
+              <rect x="552" y="24" width="64" height="48" rx="8" fill="#064e3b" stroke="#10b981"/><text x="584" y="53" fill="#fff">I</text>
+              <rect x="624" y="24" width="64" height="48" rx="8" fill="#78350f" stroke="#f59e0b"/><text x="656" y="53" fill="#fff">O</text>
+              <rect x="696" y="24" width="64" height="48" rx="8" fill="#7c2d12" stroke="#f97316"/><text x="728" y="53" fill="#fff">P</text>
+
+              <!-- Row 2: Home Row A-; -->
+              <rect x="56" y="82" width="64" height="48" rx="8" fill="#9a3412" stroke="#fb923c" stroke-width="2"/><text x="88" y="111" fill="#fff">A</text>
+              <rect x="128" y="82" width="64" height="48" rx="8" fill="#92400e" stroke="#fbbf24" stroke-width="2"/><text x="160" y="111" fill="#fff">S</text>
+              <rect x="200" y="82" width="64" height="48" rx="8" fill="#065f46" stroke="#34d399" stroke-width="2"/><text x="232" y="111" fill="#fff">D</text>
+              <rect x="272" y="82" width="64" height="48" rx="8" fill="#0369a1" stroke="#7dd3fc" stroke-width="3"/><text x="304" y="109" fill="#fff">F</text>
+              <line x1="294" y1="121" x2="314" y2="121" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>
+              <rect x="344" y="82" width="64" height="48" rx="8" fill="#0c4a6e" stroke="#38bdf8"/><text x="376" y="111" fill="#fff">G</text>
+
+              <rect x="424" y="82" width="64" height="48" rx="8" fill="#312e81" stroke="#818cf8"/><text x="456" y="111" fill="#fff">H</text>
+              <rect x="496" y="82" width="64" height="48" rx="8" fill="#3730a3" stroke="#a5b4fc" stroke-width="3"/><text x="528" y="109" fill="#fff">J</text>
+              <line x1="518" y1="121" x2="538" y2="121" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>
+              <rect x="568" y="82" width="64" height="48" rx="8" fill="#065f46" stroke="#34d399" stroke-width="2"/><text x="600" y="111" fill="#fff">K</text>
+              <rect x="640" y="82" width="64" height="48" rx="8" fill="#92400e" stroke="#fbbf24" stroke-width="2"/><text x="672" y="111" fill="#fff">L</text>
+              <rect x="712" y="82" width="64" height="48" rx="8" fill="#9a3412" stroke="#fb923c" stroke-width="2"/><text x="744" y="111" fill="#fff">;</text>
+
+              <!-- Row 3: Z-/ -->
+              <rect x="84" y="140" width="64" height="48" rx="8" fill="#7c2d12" stroke="#f97316"/><text x="116" y="169" fill="#fff">Z</text>
+              <rect x="156" y="140" width="64" height="48" rx="8" fill="#78350f" stroke="#f59e0b"/><text x="188" y="169" fill="#fff">X</text>
+              <rect x="228" y="140" width="64" height="48" rx="8" fill="#064e3b" stroke="#10b981"/><text x="260" y="169" fill="#fff">C</text>
+              <rect x="300" y="140" width="64" height="48" rx="8" fill="#0c4a6e" stroke="#38bdf8"/><text x="332" y="169" fill="#fff">V</text>
+              <rect x="372" y="140" width="64" height="48" rx="8" fill="#0c4a6e" stroke="#38bdf8"/><text x="404" y="169" fill="#fff">B</text>
+              <rect x="452" y="140" width="64" height="48" rx="8" fill="#312e81" stroke="#818cf8"/><text x="484" y="169" fill="#fff">N</text>
+              <rect x="524" y="140" width="64" height="48" rx="8" fill="#312e81" stroke="#818cf8"/><text x="556" y="169" fill="#fff">M</text>
+              <rect x="596" y="140" width="64" height="48" rx="8" fill="#064e3b" stroke="#10b981"/><text x="628" y="169" fill="#fff">,</text>
+              <rect x="668" y="140" width="64" height="48" rx="8" fill="#78350f" stroke="#f59e0b"/><text x="700" y="169" fill="#fff">.</text>
+
+              <!-- Spacebar -->
+              <rect x="230" y="200" width="360" height="44" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+              <text x="410" y="227" fill="#e2e8f0" font-size="13">SPACEBAR (الإبهام الأيمن أو الأيسر)</text>
+            </g>
+            <!-- Legend badges -->
+            <g font-family="system-ui, sans-serif" font-size="11" font-weight="600">
+              <circle cx="38" cy="222" r="6" fill="#fb923c"/><text x="50" y="226" fill="#cbd5e1">الخنصر</text>
+              <circle cx="102" cy="222" r="6" fill="#fbbf24"/><text x="114" y="226" fill="#cbd5e1">البنصر</text>
+              <circle cx="164" cy="222" r="6" fill="#34d399"/><text x="176" y="226" fill="#cbd5e1">الوسطى</text>
+              <circle cx="622" cy="222" r="6" fill="#38bdf8"/><text x="634" y="226" fill="#cbd5e1">السبابة اليسرى (F)</text>
+              <circle cx="732" cy="222" r="6" fill="#818cf8"/><text x="744" y="226" fill="#cbd5e1">السبابة اليمنى (J)</text>
+            </g>
+          </svg>
+        </div>
+        <div class="guide-cards">
+          <div class="guide-tip-card">
+            <h4>1. نقطة الارتكاز (F & J)</h4>
+            <p>ضع السبابتين دائماً على الحرفين F و J (ستشعر بنتوء بارز صغير). هذه نقطة العودة ليديك دون النظر.</p>
+          </div>
+          <div class="guide-tip-card">
+            <h4>2. صف الارتكاز (Home Row)</h4>
+            <p>أصابع اليسار على A, S, D, F وأصابع اليمين على J, K, L, ;. والإبهام للمسافة (Space).</p>
+          </div>
+          <div class="guide-tip-card">
+            <h4>3. لا تنظر للكيبورد</h4>
+            <p>انظر للشاشة فقط. سيبدأ دماغك بربط الحروف بحركة الأصابع تدريجياً لترتفع سرعتك بشكل طبيعي.</p>
+          </div>
+          <div class="guide-tip-card">
+            <h4>4. الإيقاع والدقة أولاً</h4>
+            <p>الدقة هي سر السرعة؛ تجنب الأخطاء وسرعتك (WPM) سترتفع تلقائياً وبأقل جهد.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    TypeStrike EN — منصة تفاعلية لتطوير سرعة الكتابة والنطق وفهم المفردات الإنجليزية
+  </footer>
+
+  <script>
+    const SAMPLE_TEXT = `resilient | مرن وقادر على التعافي بسرعة
+troubleshooting | تتبع الأعطال وحل المشكلات
+redundant system | نظام احتياطي مزدوج
+keep calm and check the loop | حافظ على هدوئك وافحص الحلقة
+safety comes first | السلامة تأتي أولاً
+accuracy matters in control | الدقة مهمة في أنظمة التحكم
+never stop learning new skills | لا تتوقف عن تعلم مهارات جديدة`;
+
+    const STORAGE_KEY = "typestrike_en_deck_v10";
+    const LINE_KEY = "typestrike_en_line_v10";
+    const SFX_KEY = "typestrike_en_sfx_v10";
+    const LEVEL_KEY = "typestrike_en_level_v10";
+    const HISTORY_KEY = "typestrike_en_history_v10";
+    const WORD_HISTORY_KEY = "typestrike_en_word_history_v10";
+
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const scoreEl = document.getElementById("score");
+    const levelEl = document.getElementById("level");
+    const wpmEl = document.getElementById("wpm");
+    const statusTextEl = document.getElementById("statusText");
+    const startBtn = document.getElementById("startBtn");
+    const levelSelect = document.getElementById("levelSelect");
+    const enAccentSelect = document.getElementById("enAccentSelect");
+    const ttsBtn = document.getElementById("ttsBtn");
+    const sfxBtn = document.getElementById("sfxBtn");
+    const arBtn = document.getElementById("arBtn");
+    const speakCurrentBtn = document.getElementById("speakCurrentBtn");
+    const gameOverLineSlider = document.getElementById("gameOverLineSlider");
+    const linePercentLabel = document.getElementById("linePercentLabel");
+    const meaningDisplay = document.getElementById("meaningDisplay");
+    const customListEl = document.getElementById("customList");
+    const applyListBtn = document.getElementById("applyListBtn");
+    const resetSampleBtn = document.getElementById("resetSampleBtn");
+
+    const bestScoreVal = document.getElementById("bestScoreVal");
+    const bestWpmVal = document.getElementById("bestWpmVal");
+    const trendSummary = document.getElementById("trendSummary");
+    const attemptsList = document.getElementById("attemptsList");
+    const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+
+    const savedWordsCount = document.getElementById("savedWordsCount");
+    const wordHistoryList = document.getElementById("wordHistoryList");
+    const loadAllHistoryBtn = document.getElementById("loadAllHistoryBtn");
+    const clearWordsHistoryBtn = document.getElementById("clearWordsHistoryBtn");
+
+    const guideModal = document.getElementById("guideModal");
+    const openGuideBtn = document.getElementById("openGuideBtn");
+    const closeGuideBtn = document.getElementById("closeGuideBtn");
+
+    customListEl.value = localStorage.getItem(STORAGE_KEY) || SAMPLE_TEXT;
+
+    const savedLinePct = Number(localStorage.getItem(LINE_KEY));
+    let gameOverLineRatio = (!Number.isNaN(savedLinePct) && savedLinePct >= 35 && savedLinePct <= 92)
+      ? savedLinePct / 100
+      : 0.82;
+    gameOverLineSlider.value = String(Math.round(gameOverLineRatio * 100));
+    linePercentLabel.textContent = `${Math.round(gameOverLineRatio * 100)}%`;
+
+    let sfxEnabled = localStorage.getItem(SFX_KEY) !== "false";
+    sfxBtn.textContent = sfxEnabled ? "أصوات اللعبة: تعمل" : "أصوات اللعبة: متوقفة";
+    sfxBtn.classList.toggle("active", sfxEnabled);
+
+    const savedLevel = Number(localStorage.getItem(LEVEL_KEY));
+    let selectedLevel = (!Number.isNaN(savedLevel) && savedLevel >= 1 && savedLevel <= 5) ? savedLevel : 1;
+    levelSelect.value = String(selectedLevel);
+    levelEl.textContent = String(selectedLevel);
+
+    let attemptsHistory = [];
+    try {
+      const parsed = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+      if (Array.isArray(parsed)) attemptsHistory = parsed;
+    } catch (_) {
+      attemptsHistory = [];
+    }
+
+    let wordHistory = [];
+    try {
+      const parsedWords = JSON.parse(localStorage.getItem(WORD_HISTORY_KEY) || "[]");
+      if (Array.isArray(parsedWords)) wordHistory = parsedWords;
+    } catch (_) {
+      wordHistory = [];
+    }
+
+    let ttsEnabled = true;
+    let arTranslationEnabled = true;
+    let score = 0;
+    let level = selectedLevel;
+    let correctChars = 0;
+    let startTimeMs = null;
+    let running = false;
+    let isGameOver = false;
+    let enemies = [];
+    let bullets = [];
+    let aimBeams = [];
+    let particles = [];
+    let lockedEnemyId = null;
+    let spawnTimer = 0;
+    let lastTime = 0;
+    let availableVoices = [];
+    let isDraggingLine = false;
+    let shipRecoil = 0;
+    let shipAngle = 0;
+    let audioCtx = null;
+    let currentAttemptRecorded = false;
+
+    function ensureAudioContext() {
+      if (!sfxEnabled) return null;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return null;
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playShotSound() {
+      const ctxAudio = ensureAudioContext();
+      if (!ctxAudio) return;
+      const now = ctxAudio.currentTime;
+
+      const punchOsc = ctxAudio.createOscillator();
+      const punchGain = ctxAudio.createGain();
+      punchOsc.type = "sine";
+      punchOsc.frequency.setValueAtTime(195, now);
+      punchOsc.frequency.exponentialRampToValueAtTime(48, now + 0.13);
+      punchGain.gain.setValueAtTime(0.22, now);
+      punchGain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+      punchOsc.connect(punchGain);
+      punchGain.connect(ctxAudio.destination);
+      punchOsc.start(now);
+      punchOsc.stop(now + 0.14);
+
+      const laserOsc = ctxAudio.createOscillator();
+      const filter = ctxAudio.createBiquadFilter();
+      const laserGain = ctxAudio.createGain();
+      laserOsc.type = "sawtooth";
+      laserOsc.frequency.setValueAtTime(920, now);
+      laserOsc.frequency.exponentialRampToValueAtTime(240, now + 0.11);
+
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(1400, now);
+      filter.Q.setValueAtTime(2.5, now);
+
+      laserGain.gain.setValueAtTime(0.11, now);
+      laserGain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+
+      laserOsc.connect(filter);
+      filter.connect(laserGain);
+      laserGain.connect(ctxAudio.destination);
+      laserOsc.start(now);
+      laserOsc.stop(now + 0.12);
+    }
+
+    function playHitCharSound() {
+      const ctxAudio = ensureAudioContext();
+      if (!ctxAudio) return;
+      const now = ctxAudio.currentTime;
+      const osc = ctxAudio.createOscillator();
+      const gain = ctxAudio.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.055);
+      gain.gain.setValueAtTime(0.09, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+      osc.connect(gain);
+      gain.connect(ctxAudio.destination);
+      osc.start(now);
+      osc.stop(now + 0.065);
+    }
+
+    function playDestroySound() {
+      const ctxAudio = ensureAudioContext();
+      if (!ctxAudio) return;
+      const now = ctxAudio.currentTime;
+
+      const bufferSize = Math.floor(ctxAudio.sampleRate * 0.28);
+      const noiseBuffer = ctxAudio.createBuffer(1, bufferSize, ctxAudio.sampleRate);
+      const data = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
+      }
+
+      const noise = ctxAudio.createBufferSource();
+      noise.buffer = noiseBuffer;
+
+      const filter = ctxAudio.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(1800, now);
+      filter.frequency.exponentialRampToValueAtTime(160, now + 0.28);
+
+      const noiseGain = ctxAudio.createGain();
+      noiseGain.gain.setValueAtTime(0.24, now);
+      noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+
+      noise.connect(filter);
+      filter.connect(noiseGain);
+      noiseGain.connect(ctxAudio.destination);
+      noise.start(now);
+
+      const subOsc = ctxAudio.createOscillator();
+      const subGain = ctxAudio.createGain();
+      subOsc.type = "sine";
+      subOsc.frequency.setValueAtTime(140, now);
+      subOsc.frequency.exponentialRampToValueAtTime(36, now + 0.3);
+      subGain.gain.setValueAtTime(0.25, now);
+      subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      subOsc.connect(subGain);
+      subGain.connect(ctxAudio.destination);
+      subOsc.start(now);
+      subOsc.stop(now + 0.31);
+    }
+
+    function playGameOverSound() {
+      const ctxAudio = ensureAudioContext();
+      if (!ctxAudio) return;
+      const now = ctxAudio.currentTime;
+
+      const subOsc = ctxAudio.createOscillator();
+      const subGain = ctxAudio.createGain();
+      subOsc.type = "sine";
+      subOsc.frequency.setValueAtTime(165, now);
+      subOsc.frequency.exponentialRampToValueAtTime(32, now + 1.05);
+      subGain.gain.setValueAtTime(0.32, now);
+      subGain.gain.exponentialRampToValueAtTime(0.001, now + 1.05);
+      subOsc.connect(subGain);
+      subGain.connect(ctxAudio.destination);
+      subOsc.start(now);
+      subOsc.stop(now + 1.08);
+
+      const synthOsc = ctxAudio.createOscillator();
+      const filter = ctxAudio.createBiquadFilter();
+      const synthGain = ctxAudio.createGain();
+      synthOsc.type = "sawtooth";
+      synthOsc.frequency.setValueAtTime(330, now);
+      synthOsc.frequency.exponentialRampToValueAtTime(73.4, now + 0.95);
+
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(1250, now);
+      filter.frequency.exponentialRampToValueAtTime(140, now + 0.95);
+
+      synthGain.gain.setValueAtTime(0.16, now);
+      synthGain.gain.exponentialRampToValueAtTime(0.001, now + 0.96);
+
+      synthOsc.connect(filter);
+      filter.connect(synthGain);
+      synthGain.connect(ctxAudio.destination);
+      synthOsc.start(now);
+      synthOsc.stop(now + 0.98);
+
+      const chimeOsc = ctxAudio.createOscillator();
+      const chimeGain = ctxAudio.createGain();
+      chimeOsc.type = "triangle";
+      chimeOsc.frequency.setValueAtTime(440, now);
+      chimeOsc.frequency.setValueAtTime(349.23, now + 0.16);
+      chimeOsc.frequency.setValueAtTime(261.63, now + 0.34);
+      chimeGain.gain.setValueAtTime(0.12, now);
+      chimeGain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+      chimeOsc.connect(chimeGain);
+      chimeGain.connect(ctxAudio.destination);
+      chimeOsc.start(now);
+      chimeOsc.stop(now + 0.66);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderWordHistoryUI() {
+      savedWordsCount.textContent = String(wordHistory.length);
+      if (!wordHistory.length) {
+        wordHistoryList.innerHTML = `<div class="hint">لا توجد كلمات محفوظة في الهيستوري بعد. أي كلمة تطبقها ستظهر هنا تلقائياً.</div>`;
+        return;
+      }
+
+      wordHistoryList.innerHTML = wordHistory.map((w, index) => `
+        <div class="word-history-row">
+          <div class="word-history-main">
+            <span class="word-history-en">${escapeHtml(w.en)}</span>
+            <span class="word-history-ar">${w.ar ? escapeHtml(w.ar) : "بدون ترجمة"} • استُخدمت ${w.count || 1}×</span>
+          </div>
+          <div class="word-history-actions">
+            <button class="secondary mini-btn" onclick="useHistoryWord(${index})" title="إضافة الكلمة للتدريب">تدريب</button>
+            <button class="danger-outline mini-btn" onclick="deleteHistoryWord(${index})" title="حذف من الهيستوري">حذف</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function saveItemsToWordHistory(items) {
+      const now = new Date().toLocaleDateString();
+      for (const item of items) {
+        const cleanEn = (item.en || "").trim();
+        const cleanAr = (item.ar || "").trim();
+        if (!cleanEn) continue;
+
+        const existingIndex = wordHistory.findIndex(w => w.en.toLowerCase() === cleanEn.toLowerCase());
+        if (existingIndex !== -1) {
+          wordHistory[existingIndex].ar = cleanAr || wordHistory[existingIndex].ar;
+          wordHistory[existingIndex].count = (wordHistory[existingIndex].count || 1) + 1;
+          wordHistory[existingIndex].lastUsed = now;
+        } else {
+          wordHistory.unshift({
+            en: cleanEn,
+            ar: cleanAr,
+            count: 1,
+            lastUsed: now
+          });
+        }
+      }
+      wordHistory = wordHistory.slice(0, 120);
+      localStorage.setItem(WORD_HISTORY_KEY, JSON.stringify(wordHistory));
+      renderWordHistoryUI();
+    }
+
+    window.useHistoryWord = function(index) {
+      const item = wordHistory[index];
+      if (!item) return;
+      const formatted = item.ar ? `${item.en} | ${item.ar}` : item.en;
+      const existingLines = customListEl.value.split("\n").map(l => l.trim()).filter(Boolean);
+      if (!existingLines.some(l => l.split("|")[0].trim().toLowerCase() === item.en.toLowerCase())) {
+        existingLines.unshift(formatted);
+        customListEl.value = existingLines.join("\n");
+      } else {
+        customListEl.value = formatted;
+      }
+      localStorage.setItem(STORAGE_KEY, customListEl.value);
+      deck = parseDeck();
+      saveItemsToWordHistory([item]);
+      resetGame();
+    };
+
+    window.deleteHistoryWord = function(index) {
+      wordHistory.splice(index, 1);
+      localStorage.setItem(WORD_HISTORY_KEY, JSON.stringify(wordHistory));
+      renderWordHistoryUI();
+    };
+
+    function renderProgressUI() {
+      const bestScore = attemptsHistory.reduce((max, item) => Math.max(max, item.score || 0), 0);
+      const bestWpm = attemptsHistory.reduce((max, item) => Math.max(max, item.wpm || 0), 0);
+
+      bestScoreVal.textContent = String(bestScore);
+      bestWpmVal.textContent = `${bestWpm} WPM`;
+
+      if (attemptsHistory.length === 0) {
+        trendSummary.textContent = "ابدأ أول جولة لتسجيل تقييمك ومقارنة أداءك في المحاولات القادمة.";
+        attemptsList.innerHTML = "";
+        return;
+      }
+
+      const latest = attemptsHistory[0];
+      const previous = attemptsHistory[1];
+
+      if (!previous) {
+        trendSummary.innerHTML = `هذه أول محاولة مسجلة (${latest.score} نقطة • ${latest.wpm} WPM). العب جولة ثانية لقياس مدى تطورك!`;
+      } else {
+        const scoreDiff = latest.score - previous.score;
+        const wpmDiff = latest.wpm - previous.wpm;
+        const scoreText = scoreDiff > 0
+          ? `تحسن في النقاط (+${scoreDiff})`
+          : scoreDiff < 0
+            ? `تراجع في النقاط (${scoreDiff})`
+            : "نفس النقاط السابقة";
+        const wpmText = wpmDiff > 0
+          ? `زيادة في السرعة (+${wpmDiff} WPM)`
+          : wpmDiff < 0
+            ? `انخفاض في السرعة (${wpmDiff} WPM)`
+            : "نفس السرعة السابقة";
+
+        const isBetter = (scoreDiff > 0 && wpmDiff >= 0) || (wpmDiff > 0 && scoreDiff >= 0) || (scoreDiff + wpmDiff * 5 > 0);
+        const verdict = isBetter
+          ? "📈 مستواك في تطور مقارنة بالمحاولة السابقة!"
+          : (scoreDiff === 0 && wpmDiff === 0)
+            ? "➖ أداء ثابت، جرّب رفع سرعتك أو إكمال كلمات أكثر."
+            : "🎯 حاول التركيز على الكلمة المقفلة لرفع نقاطك وسرعتك في الجولة القادمة.";
+
+        trendSummary.innerHTML = `<strong>${verdict}</strong><br>${scoreText} • ${wpmText}`;
+      }
+
+      attemptsList.innerHTML = attemptsHistory.slice(0, 8).map((item, idx) => {
+        const prevItem = attemptsHistory[idx + 1];
+        let badgeClass = "delta-same";
+        let badgeText = "بداية";
+
+        if (prevItem) {
+          const sDiff = item.score - prevItem.score;
+          const wDiff = item.wpm - prevItem.wpm;
+          if (sDiff > 0 || wDiff > 0) {
+            badgeClass = "delta-up";
+            badgeText = `▲ ${sDiff >= 0 ? `+${sDiff}` : sDiff} pts / ${wDiff >= 0 ? `+${wDiff}` : wDiff} WPM`;
+          } else if (sDiff < 0 && wDiff <= 0) {
+            badgeClass = "delta-down";
+            badgeText = `▼ ${sDiff} pts / ${wDiff} WPM`;
+          } else {
+            badgeClass = "delta-same";
+            badgeText = `${sDiff >= 0 ? `+${sDiff}` : sDiff} pts / ${wDiff >= 0 ? `+${wDiff}` : wDiff} WPM`;
+          }
+        }
+
+        return `
+          <div class="attempt-row">
+            <div class="attempt-main">
+              <span class="attempt-title">جولة #${item.attemptNumber}: ${item.score} نقطة • ${item.wpm} WPM</span>
+              <span class="attempt-meta">المستوى ${item.level} • ${item.timeLabel}</span>
+            </div>
+            <span class="delta-badge ${badgeClass}">${badgeText}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function recordAttemptResult() {
+      if (currentAttemptRecorded) return;
+      currentAttemptRecorded = true;
+      updateWpm();
+
+      const now = new Date();
+      const timeLabel = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const attemptNumber = attemptsHistory.length + 1;
+
+      attemptsHistory.unshift({
+        attemptNumber,
+        score,
+        wpm: Number(wpmEl.textContent) || 0,
+        level,
+        timeLabel
+      });
+
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(attemptsHistory.slice(0, 30)));
+      renderProgressUI();
+    }
+
+    function getGameOverLineY() {
+      return canvas.height * gameOverLineRatio;
+    }
+
+    function getShipOrigin() {
+      const lineY = getGameOverLineY();
+      const baseY = Math.min(canvas.height - 24, lineY + 26);
+      return { x: canvas.width / 2, y: baseY };
+    }
+
+    function setGameOverLineFromRatio(ratio) {
+      const clamped = Math.max(0.35, Math.min(0.92, ratio));
+      gameOverLineRatio = clamped;
+      const pct = Math.round(clamped * 100);
+      gameOverLineSlider.value = String(pct);
+      linePercentLabel.textContent = `${pct}%`;
+      localStorage.setItem(LINE_KEY, String(pct));
+    }
+
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) return;
+      availableVoices = window.speechSynthesis.getVoices();
+    }
+
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function pickEnglishVoice(langCode) {
+      if (!availableVoices.length) return null;
+      const exact = availableVoices.find(v => v.lang.toLowerCase() === langCode.toLowerCase());
+      if (exact) return exact;
+      return availableVoices.find(v => v.lang.toLowerCase().startsWith("en")) || null;
+    }
+
+    function speakEnglish(text) {
+      if (!ttsEnabled || !("speechSynthesis" in window) || !text) return;
+      window.speechSynthesis.cancel();
+      const langCode = enAccentSelect.value || "en-US";
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = langCode;
+      const voice = pickEnglishVoice(langCode);
+      if (voice) utter.voice = voice;
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function parseDeck() {
+      const lines = customListEl.value
+        .split("\n")
+        .map(l => l.trim())
+        .filter(Boolean);
+
+      if (!lines.length) {
+        return [{ en: "practice makes perfect", ar: "الممارسة تصنع الإتقان" }];
+      }
+
+      return lines.map(line => {
+        const parts = line.split("|");
+        return {
+          en: parts[0].trim(),
+          ar: parts.slice(1).join("|").trim()
+        };
+      });
+    }
+
+    let deck = parseDeck();
+    saveItemsToWordHistory(deck);
+
+    function updateWpm() {
+      if (!startTimeMs || correctChars === 0) {
+        wpmEl.textContent = "0";
+        return;
+      }
+      const elapsedMinutes = Math.max((Date.now() - startTimeMs) / 60000, 1 / 60);
+      const wpm = Math.round((correctChars / 5) / elapsedMinutes);
+      wpmEl.textContent = String(wpm);
+    }
+
+    function updateMeaningBox(enemy) {
+      if (isGameOver) {
+        meaningDisplay.textContent = `GAME OVER — وصل هدف إلى خط الخسارة. مجموع نقاطك: ${score} | السرعة: ${wpmEl.textContent} WPM`;
+        return;
+      }
+      if (!arTranslationEnabled) {
+        meaningDisplay.textContent = "الترجمة العربية مخفية حالياً";
+        return;
+      }
+      if (!enemy) {
+        meaningDisplay.textContent = "لا يوجد هدف نشط حالياً";
+        return;
+      }
+      meaningDisplay.textContent = enemy.ar
+        ? `${enemy.en} ⬅️ ${enemy.ar}`
+        : `${enemy.en} (بدون ترجمة عربية مضافة لهذا السطر)`;
+    }
+
+    function getCharExactPosition(enemy, charIndex) {
+      ctx.save();
+      ctx.font = "bold 17px system-ui, -apple-system, sans-serif";
+      const totalW = ctx.measureText(enemy.en).width;
+      const startX = enemy.x - totalW / 2;
+      const prefix = enemy.en.slice(0, charIndex);
+      const currentChar = enemy.en[charIndex] || "";
+      const prefixW = ctx.measureText(prefix).width;
+      const charW = ctx.measureText(currentChar).width;
+      ctx.restore();
+      return {
+        x: startX + prefixW + charW / 2,
+        y: enemy.y - 6,
+        charW: Math.max(10, charW)
+      };
+    }
+
+    function spawnEnemy() {
+      const item = deck[Math.floor(Math.random() * deck.length)];
+      const id = crypto.randomUUID ? crypto.randomUUID() : String(Math.random());
+      const padding = 140;
+      const x = padding + Math.random() * Math.max(100, canvas.width - padding * 2);
+      const speed = 18 + level * 9 + Math.random() * 7;
+
+      const enemy = {
+        id,
+        en: item.en,
+        ar: item.ar,
+        typedIndex: 0,
+        x,
+        y: 42,
+        speed
+      };
+      enemies.push(enemy);
+
+      if (!lockedEnemyId) {
+        updateMeaningBox(enemy);
+      }
+    }
+
+    function createExplosion(x, y, color = "#38bdf8", count = 18) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+        const spd = 55 + Math.random() * 145;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * spd,
+          vy: Math.sin(angle) * spd,
+          size: 2.5 + Math.random() * 3,
+          life: 0.35 + Math.random() * 0.22,
+          maxLife: 0.55,
+          color
+        });
+      }
+    }
+
+    function fireAtChar(enemy, hitCharIndex, isFinishingWord) {
+      const origin = getShipOrigin();
+      const charPos = getCharExactPosition(enemy, hitCharIndex);
+      const dx = charPos.x - origin.x;
+      const dy = charPos.y - origin.y;
+      const dist = Math.max(1, Math.hypot(dx, dy));
+      const speed = 1650;
+
+      shipAngle = Math.atan2(dy, dx) + Math.PI / 2;
+      shipRecoil = 8;
+
+      aimBeams.push({
+        fromX: origin.x,
+        fromY: origin.y - 12,
+        targetEnemyId: enemy.id,
+        charIndex: hitCharIndex,
+        fallbackX: charPos.x,
+        fallbackY: charPos.y,
+        charW: charPos.charW,
+        life: 0.24,
+        maxLife: 0.24,
+        isFinishingWord
+      });
+
+      bullets.push({
+        x: origin.x,
+        y: origin.y - 12,
+        vx: (dx / dist) * speed,
+        vy: (dy / dist) * speed,
+        targetEnemyId: enemy.id,
+        charIndex: hitCharIndex,
+        fallbackX: charPos.x,
+        fallbackY: charPos.y,
+        isFinishingWord
+      });
+
+      playShotSound();
+    }
+
+    function triggerGameOver(enemy) {
+      running = false;
+      isGameOver = true;
+      lockedEnemyId = null;
+      statusTextEl.textContent = "GAME OVER";
+      playGameOverSound();
+      recordAttemptResult();
+      if (enemy) {
+        createExplosion(enemy.x, enemy.y, "#ef4444", 32);
+      }
+      updateMeaningBox(null);
+    }
+
+    function resetGame() {
+      ensureAudioContext();
+      score = 0;
+      level = selectedLevel;
+      correctChars = 0;
+      startTimeMs = Date.now();
+      isGameOver = false;
+      currentAttemptRecorded = false;
+      enemies = [];
+      bullets = [];
+      aimBeams = [];
+      particles = [];
+      lockedEnemyId = null;
+      spawnTimer = 0;
+      shipRecoil = 0;
+      shipAngle = 0;
+      running = true;
+      scoreEl.textContent = "0";
+      levelEl.textContent = String(level);
+      wpmEl.textContent = "0";
+      statusTextEl.textContent = "جاري اللعب";
+      meaningDisplay.textContent = "ابدأ الكتابة الآن...";
+      spawnEnemy();
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (guideModal.classList.contains("active")) {
+        if (e.key === "Escape") guideModal.classList.remove("active");
+        return;
+      }
+      if (!running || isGameOver) return;
+      const activeTag = document.activeElement?.tagName;
+      if (activeTag === "TEXTAREA" || activeTag === "SELECT") return;
+      if (e.key.length !== 1) return;
+
+      const keyChar = e.key.toLowerCase();
+
+      let target = null;
+      if (lockedEnemyId) {
+        target = enemies.find(en => en.id === lockedEnemyId);
+        if (!target) {
+          lockedEnemyId = null;
+        }
+      }
+
+      if (!target) {
+        target = enemies.find(en => en.en[en.typedIndex]?.toLowerCase() === keyChar);
+        if (!target) return;
+        lockedEnemyId = target.id;
+        updateMeaningBox(target);
+        speakEnglish(target.en);
+      }
+
+      const expected = target.en[target.typedIndex]?.toLowerCase();
+      if (expected === keyChar) {
+        const hitIndex = target.typedIndex;
+        target.typedIndex += 1;
+        correctChars += 1;
+        updateWpm();
+
+        const isFinishingWord = target.typedIndex >= target.en.length;
+        fireAtChar(target, hitIndex, isFinishingWord);
+
+        if (isFinishingWord) {
+          const destroyedId = target.id;
+          score += target.en.length * 10;
+          const autoLevel = selectedLevel + Math.floor(score / 300);
+          level = Math.max(selectedLevel, autoLevel);
+          scoreEl.textContent = String(score);
+          levelEl.textContent = String(level);
+
+          enemies = enemies.filter(en => en.id !== destroyedId);
+          lockedEnemyId = null;
+          updateMeaningBox(enemies[0] || null);
+        }
+      }
+    });
+
+    function update(dt) {
+      if (shipRecoil > 0) {
+        shipRecoil = Math.max(0, shipRecoil - 42 * dt);
+      }
+
+      if (running && !isGameOver) {
+        updateWpm();
+        spawnTimer += dt;
+        const spawnInterval = Math.max(0.85, 3.1 - level * 0.42);
+        if (spawnTimer >= spawnInterval) {
+          spawnTimer = 0;
+          spawnEnemy();
+        }
+
+        const lineY = getGameOverLineY();
+
+        for (const enemy of enemies) {
+          enemy.y += enemy.speed * dt;
+          const bottomEdge = enemy.y + (arTranslationEnabled && enemy.ar ? 24 : 10);
+          if (bottomEdge >= lineY) {
+            triggerGameOver(enemy);
+            break;
+          }
+        }
+      }
+
+      aimBeams = aimBeams.filter(beam => {
+        beam.life -= dt;
+        return beam.life > 0;
+      });
+
+      const remainingBullets = [];
+      for (const b of bullets) {
+        const liveEnemy = enemies.find(en => en.id === b.targetEnemyId);
+        let destX = b.fallbackX;
+        let destY = b.fallbackY;
+        if (liveEnemy) {
+          const pos = getCharExactPosition(liveEnemy, b.charIndex);
+          destX = pos.x;
+          destY = pos.y;
+        }
+
+        const dx = destX - b.x;
+        const dy = destY - b.y;
+        const dist = Math.hypot(dx, dy);
+        const step = Math.hypot(b.vx * dt, b.vy * dt);
+
+        if (dist <= step + 10) {
+          if (b.isFinishingWord) {
+            createExplosion(destX, destY, "#34d399", 26);
+            playDestroySound();
+          } else {
+            createExplosion(destX, destY, "#38bdf8", 9);
+            playHitCharSound();
+          }
+        } else {
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+          remainingBullets.push(b);
+        }
+      }
+      bullets = remainingBullets;
+
+      particles = particles.filter(p => {
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.life -= dt;
+        return p.life > 0;
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const lineY = getGameOverLineY();
+
+      ctx.fillStyle = "rgba(239, 68, 68, 0.08)";
+      ctx.fillRect(0, lineY, canvas.width, canvas.height - lineY);
+
+      ctx.save();
+      ctx.strokeStyle = "#ef4444";
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([12, 6]);
+      ctx.beginPath();
+      ctx.moveTo(0, lineY);
+      ctx.lineTo(canvas.width, lineY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = "#fca5a5";
+      ctx.font = "bold 13px system-ui, -apple-system, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(`GAME OVER LINE (${Math.round(gameOverLineRatio * 100)}%) — اسحب الخط لتغيير موقعه`, 16, lineY - 8);
+      ctx.restore();
+
+      const origin = getShipOrigin();
+
+      for (const beam of aimBeams) {
+        const liveEnemy = enemies.find(en => en.id === beam.targetEnemyId);
+        let hitX = beam.fallbackX;
+        let hitY = beam.fallbackY;
+        if (liveEnemy) {
+          const pos = getCharExactPosition(liveEnemy, beam.charIndex);
+          hitX = pos.x;
+          hitY = pos.y;
+        }
+        const alpha = Math.max(0, beam.life / beam.maxLife);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = beam.isFinishingWord ? "#34d399" : "#38bdf8";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        ctx.moveTo(beam.fromX, beam.fromY);
+        ctx.lineTo(hitX, hitY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.strokeStyle = beam.isFinishingWord ? "#6ee7b7" : "#facc15";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(hitX - beam.charW / 2 - 2, hitY - 12, beam.charW + 4, 20);
+        ctx.restore();
+      }
+
+      ctx.save();
+      ctx.translate(origin.x, origin.y + shipRecoil);
+      ctx.rotate(shipAngle);
+
+      ctx.shadowColor = "#38bdf8";
+      ctx.shadowBlur = 14;
+      ctx.fillStyle = "#38bdf8";
+      ctx.beginPath();
+      ctx.moveTo(0, -18);
+      ctx.lineTo(-16, 12);
+      ctx.lineTo(0, 6);
+      ctx.lineTo(16, 12);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      ctx.font = "bold 17px system-ui, -apple-system, sans-serif";
+      ctx.textAlign = "center";
+
+      for (const enemy of enemies) {
+        const isLocked = enemy.id === lockedEnemyId;
+        const typedPart = enemy.en.slice(0, enemy.typedIndex);
+        const remPart = enemy.en.slice(enemy.typedIndex);
+
+        const boxW = Math.max(120, ctx.measureText(enemy.en).width + 32);
+        const boxH = (arTranslationEnabled && enemy.ar) ? 48 : 32;
+        ctx.fillStyle = isLocked ? "rgba(56, 189, 248, 0.2)" : "rgba(30, 41, 59, 0.75)";
+        ctx.fillRect(enemy.x - boxW / 2, enemy.y - 23, boxW, boxH);
+
+        if (isLocked) {
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 1.8;
+          ctx.strokeRect(enemy.x - boxW / 2, enemy.y - 23, boxW, boxH);
+        }
+
+        const totalW = ctx.measureText(enemy.en).width;
+        let startX = enemy.x - totalW / 2;
+        ctx.textAlign = "left";
+
+        ctx.fillStyle = "#34d399";
+        ctx.fillText(typedPart, startX, enemy.y);
+        startX += ctx.measureText(typedPart).width;
+
+        ctx.fillStyle = isLocked ? "#ffffff" : "#cbd5e1";
+        ctx.fillText(remPart, startX, enemy.y);
+
+        if (arTranslationEnabled && enemy.ar) {
+          ctx.textAlign = "center";
+          ctx.font = "13px system-ui, -apple-system, sans-serif";
+          ctx.fillStyle = "#fbbf24";
+          ctx.fillText(enemy.ar, enemy.x, enemy.y + 19);
+          ctx.font = "bold 17px system-ui, -apple-system, sans-serif";
+        }
+      }
+
+      for (const b of bullets) {
+        const angle = Math.atan2(b.vy, b.vx);
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.rotate(angle);
+
+        ctx.shadowColor = b.isFinishingWord ? "#34d399" : "#22d3ee";
+        ctx.shadowBlur = 12;
+
+        const grad = ctx.createLinearGradient(-22, 0, 6, 0);
+        grad.addColorStop(0, "rgba(34, 211, 238, 0)");
+        grad.addColorStop(1, b.isFinishingWord ? "#6ee7b7" : "#a5f3fc");
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(-22, 0);
+        ctx.lineTo(4, 0);
+        ctx.stroke();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.ellipse(4, 0, 6, 3, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      for (const p of particles) {
+        const alpha = Math.max(0, p.life / p.maxLife);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+        ctx.restore();
+      }
+
+      if (isGameOver) {
+        ctx.fillStyle = "rgba(7, 11, 19, 0.74)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "#f87171";
+        ctx.font = "bold 44px system-ui, -apple-system, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("GAME OVER", canvas.width / 2, canvas.height / 2 - 18);
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "bold 19px system-ui, -apple-system, sans-serif";
+        ctx.fillText(`النقاط: ${score} — المستوى: ${level} — السرعة: ${wpmEl.textContent} WPM`, canvas.width / 2, canvas.height / 2 + 22);
+
+        ctx.fillStyle = "#93c5fd";
+        ctx.font = "14px system-ui, -apple-system, sans-serif";
+        ctx.fillText("اضغط «بدء / إعادة تشغيل» لبدء جولة جديدة ومقارنة تطورك", canvas.width / 2, canvas.height / 2 + 54);
+      }
+    }
+
+    function getCanvasYFromPointer(clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleY = canvas.height / rect.height;
+      return (clientY - rect.top) * scaleY;
+    }
+
+    canvas.addEventListener("mousedown", (e) => {
+      const y = getCanvasYFromPointer(e.clientY);
+      const lineY = getGameOverLineY();
+      if (Math.abs(y - lineY) <= 18) {
+        isDraggingLine = true;
+      }
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (!isDraggingLine) return;
+      const y = getCanvasYFromPointer(e.clientY);
+      setGameOverLineFromRatio(y / canvas.height);
+    });
+
+    window.addEventListener("mouseup", () => {
+      isDraggingLine = false;
+    });
+
+    gameOverLineSlider.addEventListener("input", () => {
+      setGameOverLineFromRatio(Number(gameOverLineSlider.value) / 100);
+    });
+
+    function loop(timestamp) {
+      const dt = Math.min(0.05, (timestamp - lastTime) / 1000 || 0);
+      lastTime = timestamp;
+      update(dt);
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    levelSelect.addEventListener("change", () => {
+      selectedLevel = Number(levelSelect.value) || 1;
+      localStorage.setItem(LEVEL_KEY, String(selectedLevel));
+      level = selectedLevel;
+      levelEl.textContent = String(level);
+      if (running && !isGameOver) {
+        resetGame();
+      }
+    });
+
+    startBtn.addEventListener("click", resetGame);
+
+    openGuideBtn.addEventListener("click", () => {
+      guideModal.classList.add("active");
+    });
+
+    closeGuideBtn.addEventListener("click", () => {
+      guideModal.classList.remove("active");
+    });
+
+    guideModal.addEventListener("click", (e) => {
+      if (e.target === guideModal) {
+        guideModal.classList.remove("active");
+      }
+    });
+
+    ttsBtn.addEventListener("click", () => {
+      ttsEnabled = !ttsEnabled;
+      ttsBtn.textContent = ttsEnabled ? "النطق الإنجليزي: يعمل" : "النطق الإنجليزي: متوقف";
+      ttsBtn.classList.toggle("active", ttsEnabled);
+      if (ttsEnabled && running && !isGameOver) {
+        const current = enemies.find(en => en.id === lockedEnemyId) || enemies[0];
+        if (current) speakEnglish(current.en);
+      }
+    });
+
+    sfxBtn.addEventListener("click", () => {
+      sfxEnabled = !sfxEnabled;
+      localStorage.setItem(SFX_KEY, String(sfxEnabled));
+      sfxBtn.textContent = sfxEnabled ? "أصوات اللعبة: تعمل" : "أصوات اللعبة: متوقفة";
+      sfxBtn.classList.toggle("active", sfxEnabled);
+      if (sfxEnabled) {
+        playShotSound();
+      }
+    });
+
+    arBtn.addEventListener("click", () => {
+      arTranslationEnabled = !arTranslationEnabled;
+      arBtn.textContent = arTranslationEnabled ? "الترجمة العربية: ظاهرة" : "الترجمة العربية: مخفية";
+      arBtn.classList.toggle("active", arTranslationEnabled);
+      const current = enemies.find(en => en.id === lockedEnemyId) || enemies[0] || null;
+      updateMeaningBox(current);
+    });
+
+    speakCurrentBtn.addEventListener("click", () => {
+      const current = enemies.find(en => en.id === lockedEnemyId) || enemies[0];
+      if (current) speakEnglish(current.en);
+    });
+
+    clearHistoryBtn.addEventListener("click", () => {
+      attemptsHistory = [];
+      localStorage.removeItem(HISTORY_KEY);
+      renderProgressUI();
+    });
+
+    loadAllHistoryBtn.addEventListener("click", () => {
+      if (!wordHistory.length) return;
+      customListEl.value = wordHistory
+        .map(w => (w.ar ? `${w.en} | ${w.ar}` : w.en))
+        .join("\n");
+      localStorage.setItem(STORAGE_KEY, customListEl.value);
+      deck = parseDeck();
+      resetGame();
+    });
+
+    clearWordsHistoryBtn.addEventListener("click", () => {
+      wordHistory = [];
+      localStorage.removeItem(WORD_HISTORY_KEY);
+      renderWordHistoryUI();
+    });
+
+    applyListBtn.addEventListener("click", () => {
+      localStorage.setItem(STORAGE_KEY, customListEl.value);
+      deck = parseDeck();
+      saveItemsToWordHistory(deck);
+      resetGame();
+    });
+
+    resetSampleBtn.addEventListener("click", () => {
+      customListEl.value = SAMPLE_TEXT;
+      localStorage.setItem(STORAGE_KEY, SAMPLE_TEXT);
+      deck = parseDeck();
+      saveItemsToWordHistory(deck);
+      resetGame();
+    });
+
+    renderProgressUI();
+    renderWordHistoryUI();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
